@@ -8,7 +8,7 @@
 - js-plano (`standards/stacks/js-plano/general.md`) · BD: no aplica
 
 ## Comandos
-- tests: `npm test` · iconos: `npm run icons` · arrancar: `npm start` (http://localhost:8099/)
+- tests: `npm test` · e2e: `npm run e2e` · iconos: `npm run icons` · arrancar: `npm start` (http://localhost:8099/)
 
 ## Excepciones a los estándares
 - «Sin backend»: la app habla con Home Assistant (REST+WebSocket) como puente; no hay servidor propio. Ver `docs/adr/0001-home-assistant-como-puente.md`.

@@ -19,6 +19,14 @@ const connection = createConnection({ settings: loadSettings, pageProtocol: loca
 let favs = loadFavorites();
 let unsubscribe = null;
 let notice = null;
+// Objetivo pedido y aún no reflejado por HA: toques rápidos en +/− se acumulan en lugar de partir del valor antiguo.
+const pendingTarget = new Map();
+const stepFromPending = (d, steps) => {
+  const p = pendingTarget.get(d.id);
+  const order = stepTarget(p && Date.now() - p.at < 2000 ? { ...d, target: p.value } : d, steps);
+  pendingTarget.set(d.id, { value: order.data.temperature, at: Date.now() });
+  return order;
+};
 
 const route = () => {
   const h = decodeURIComponent(location.hash || '#/');
@@ -46,8 +54,8 @@ function act({ toggle: id, id: did, act: a, value }) {
     brightness: () => setBrightness(d, value),
     colortemp: () => setColorTemp(d, value),
     color: () => setColor(d, value),
-    up: () => stepTarget(d, 1),
-    down: () => stepTarget(d, -1),
+    up: () => stepFromPending(d, 1),
+    down: () => stepFromPending(d, -1),
     mode: () => setMode(d, value),
     fan: () => setFan(d, value),
   };

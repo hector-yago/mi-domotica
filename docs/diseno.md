@@ -4,7 +4,7 @@ Detalle específico del proyecto. Decisiones de alcance: `docs/adr/`.
 
 ## Stack y comandos
 - JS plano modular (ES modules), sin build ni dependencias. Node 22 solo para tests y servidor local.
-- `npm test` · `npm start` (puerto 8099) · `npm run icons` · `npm run version:sync`. My Tools lo lanza con `abrir-mi-domotica.ps1` (`-Parar`, `-SoloComprobar`).
+- `npm test` (unitarios) · `npm run e2e` (Edge/Chrome sin cabeza contra un HA simulado, `tests/mock-ha.mjs`) · `npm start` (puerto 8099) · `npm run icons` · `npm run version:sync`. My Tools lo lanza con `abrir-mi-domotica.ps1` (`-Parar`, `-SoloComprobar`).
 
 ## Reglas de diseño
 - Dispositivos soportados: luz (on/off, brillo, color/temperatura), clima/AC (on/off, objetivo, modo, ventilador), calefacción (on/off, objetivo) y enchufe.
