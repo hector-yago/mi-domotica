@@ -12,6 +12,7 @@ const SHELL = [
   'js/state-cache.js',
   'js/connection.js',
   'js/ui-settings.js',
+  'js/devices.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
