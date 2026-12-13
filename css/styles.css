@@ -1,0 +1,53 @@
+/* Tokens de ~/.claude/templates/design-tokens.json. Tema claro por defecto; oscuro automático según el sistema. */
+:root {
+  --bg: #f3f4f9;
+  --surface: #ffffff;
+  --surface-2: #f0f1f8;
+  --border: #e2e4ef;
+  --fg: #161a2b;
+  --muted: #636a82;
+  --accent: #5b5bd6;
+  --accent-fg: #ffffff;
+  --danger: #d92d20;
+  --warn: #9a5b00;
+  --warn-bg: #fff3d6;
+  --ok: #0f7a3c;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(22, 26, 43, 0.06), 0 1px 1px rgba(22, 26, 43, 0.04);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f1a;
+    --surface: #151929;
+    --surface-2: #1c2136;
+    --border: #262c45;
+    --fg: #e8eaf6;
+    --muted: #9aa1bd;
+    --accent: #8b8dff;
+    --accent-fg: #0d0f1a;
+    --danger: #ff8a80;
+    --warn: #f7c96b;
+    --warn-bg: #3a2f12;
+    --ok: #4ade80;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.45;
+  padding: var(--safe-t) 16px var(--safe-b);
+}
+#app { max-width: 960px; margin: 0 auto; padding: 16px 0; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+.fatal { color: var(--muted); text-align: center; margin-top: 30vh; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.muted { color: var(--muted); }

@@ -1,0 +1,14 @@
+{
+  "name": "mi-domotica",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA para controlar luces, aire acondicionado, calefacción y enchufes a través de Home Assistant.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "version:sync": "node tools/sync-version.mjs"
+  }
+}
