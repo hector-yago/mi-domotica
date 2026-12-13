@@ -60,6 +60,21 @@ export function callService({ url, token, fetch: fetchFn = globalThis.fetch }, d
   return request(fetchFn, url, token, `/api/services/${domain}/${service}`, { method: 'POST', body: JSON.stringify(data) });
 }
 
+const ROOMS_TEMPLATE = "{% set ns = namespace(m={}) %}{% for s in states.light | list + states.climate | list + states.switch | list %}{% set a = area_name(s.entity_id) %}{% if a %}{% set ns.m = dict(ns.m, **{s.entity_id: a}) %}{% endif %}{% endfor %}{{ ns.m | tojson }}";
+
+/** Estancias (áreas de HA) de luces, climas y enchufes: mapa entity_id → nombre. Si HA no responde, mapa vacío. */
+export async function fetchRooms({ url, token, fetch: fetchFn = globalThis.fetch }) {
+  let res;
+  try {
+    res = await fetchFn(`${url}/api/template`, { method: 'POST', headers: authHeaders(token), body: JSON.stringify({ template: ROOMS_TEMPLATE }) });
+    if (!res.ok) return {};
+    const map = JSON.parse(await res.text());
+    return map && typeof map === 'object' ? map : {};
+  } catch {
+    return {};
+  }
+}
+
 export const wsUrl = (url) => url.replace(/^http/, 'ws') + '/api/websocket';
 
 /**

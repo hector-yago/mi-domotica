@@ -28,7 +28,7 @@ function decode(buf) {
   return { text: data.toString('utf8'), used: off + 4 + len };
 }
 
-export async function startMockHa({ token = 'test-token', states = [] } = {}) {
+export async function startMockHa({ token = 'test-token', states = [], rooms = {} } = {}) {
   const sockets = new Set();
   const calls = [];
   let current = states.map((s) => ({ ...s }));
@@ -43,6 +43,7 @@ export async function startMockHa({ token = 'test-token', states = [] } = {}) {
     const json = (obj, code = 200) => res.writeHead(code, { 'Content-Type': 'application/json' }).end(JSON.stringify(obj));
     if (req.url === '/api/') return json({ message: 'API running.' });
     if (req.url === '/api/states') return json(current);
+    if (req.url === '/api/template' && req.method === 'POST') return res.writeHead(200, { 'Content-Type': 'text/plain' }).end(JSON.stringify(rooms));
     const m = req.url.match(/^\/api\/services\/(\w+)\/(\w+)$/);
     if (m && req.method === 'POST') {
       let body = '';

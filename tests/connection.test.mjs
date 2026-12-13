@@ -120,3 +120,17 @@ test('ajustes: se guardan solo en el almacenamiento dado y persist se informa', 
   assert.equal(await requestPersistence({ storage: { persist: async () => false } }), 'no-persistente');
   assert.equal(await requestPersistence({}), 'no-disponible');
 });
+
+test('estancias: se leen de HA y se cachean junto al estado', async () => {
+  const ha = await startMockHa({ states: [light], rooms: { 'light.salon': 'Salón' } });
+  const storage = memStorage();
+  const conn = createConnection({ settings: () => ({ url: ha.url, token: ha.token }), storage, WebSocketImpl: WebSocket, fetch });
+  try {
+    conn.start();
+    await until(() => conn.snapshot.rooms['light.salon'] === 'Salón');
+    assert.ok(storage.getItem('md-state-cache').includes('Salón'));
+  } finally {
+    conn.stop();
+    await ha.stop();
+  }
+});
