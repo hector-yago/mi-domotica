@@ -1,13 +1,20 @@
-// Punto de entrada. Las pantallas reales llegan en las tareas siguientes (ajustes, inicio, detalle).
+// Punto de entrada. Inicio y detalle de dispositivos llegan en tareas posteriores; de momento Ajustes y estado de conexión.
 import { VERSION } from './version.js';
+import { createConnection } from './connection.js';
+import { loadSettings } from './settings.js';
+import { renderSettings } from './ui-settings.js';
 
 const app = document.getElementById('app');
-app.innerHTML = `
-  <h1>Mi Domótica</h1>
-  <div class="card">
-    <p>Andamiaje listo. Conecta con tu Home Assistant desde Ajustes (próximamente).</p>
-    <p class="muted">Versión ${VERSION}</p>
-  </div>`;
+const connection = createConnection({ settings: loadSettings, pageProtocol: location.protocol, WebSocketImpl: globalThis.WebSocket, fetch: globalThis.fetch.bind(globalThis) });
+
+const root = document.createElement('main');
+app.replaceChildren(root);
+renderSettings(root, { connection, onSaved: () => connection.start() });
+const foot = document.createElement('p');
+foot.className = 'muted';
+foot.textContent = `Mi Domótica · versión ${VERSION}`;
+app.append(foot);
+connection.start();
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch((err) => console.warn('No se pudo registrar el service worker:', err));
