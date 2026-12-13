@@ -31,7 +31,7 @@ export async function launchBrowser() {
   const exe = findBrowser();
   if (!exe) throw new Error('No se encontró Edge ni Chrome (usa BROWSER_PATH).');
   const dir = mkdtempSync(join(tmpdir(), 'md-e2e-'));
-  const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--disable-gpu', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--disable-gpu', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
     const t = setTimeout(() => reject(new Error('El navegador no arrancó')), 15000);

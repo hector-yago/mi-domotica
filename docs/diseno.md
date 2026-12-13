@@ -15,4 +15,4 @@ Detalle específico del proyecto. Decisiones de alcance: `docs/adr/`.
 - Tema claro/oscuro automático según el sistema; texto en castellano; código en inglés. Usar siempre `localhost`, no `127.0.0.1`.
 
 ## Publicación
-- Versión en `package.json` + `npm run version:sync`. Release una vez al final de la cola (skill `release`); GitHub Pages con workflow `deploy-pages` (tarea posterior).
+- Versión en `package.json` + `npm run version:sync`. Release una vez al final de la cola (skill `release`): `npm run secretos`, `npm test`, `npm run e2e`, `git push` a `main`; el workflow `.github/workflows/pages.yml` repite secretos, tests y e2e, construye `dist/` (`npm run build`) y despliega en GitHub Pages (`https://hector-yago.github.io/mi-domotica/`).

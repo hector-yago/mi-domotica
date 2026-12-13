@@ -18,3 +18,4 @@ coverage/
 # SO
 Thumbs.db
 .DS_Store
+dist/

@@ -1,5 +1,5 @@
 // Service worker (perfiles/web-spa/pwa.md): sin conexión. Red primero y caché de respaldo. SHELL = todos los ficheros que publica la app (un test lo comprueba).
-const VERSION = '0.1.0'; // sincronizado por tools/sync-version.mjs
+const VERSION = '0.2.0'; // sincronizado por tools/sync-version.mjs
 const CACHE = `mi-domotica-${VERSION}`;
 const SHELL = [
   './',
